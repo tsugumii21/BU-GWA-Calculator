@@ -27,7 +27,28 @@ export const CalculatorView: React.FC = () => {
   const degreeRequirements = useAppStore(s => s.degreeRequirements);
   const [mode, setMode] = useState<CalculationMode>('gwa');
   const [selectedId, setSelectedId] = useState('');
-  const [collapsedTerms, setCollapsedTerms] = useState<Record<string, boolean>>({});
+  const [collapsedByMode, setCollapsedByMode] = useState<Record<CalculationMode, Record<string, boolean>>>({
+    gwa: {},
+    latin: {},
+  });
+  const collapsedTerms = collapsedByMode[mode];
+  const selectMode = (nextMode: CalculationMode) => {
+    if (nextMode === mode) return;
+    if (nextMode === 'latin') {
+      setCollapsedByMode(previous => ({
+        ...previous,
+        latin: Object.fromEntries(semesters.map(term => [term.id, true])),
+      }));
+    }
+    setMode(nextMode);
+    setAlertMessage(null);
+  };
+  const updateTermCollapse = (id: string, isCollapsed: boolean) => {
+    setCollapsedByMode(previous => ({
+      ...previous,
+      [mode]: { ...previous[mode], [id]: isCollapsed },
+    }));
+  };
   const activeId = semesters.some(term => term.id === selectedId) ? selectedId : semesters[0]?.id ?? '';
   const terms = selectCalculationTerms(semesters, mode, activeId);
   const report = buildCalculationReport(terms, mode === 'latin' ? degreeRequirements : undefined);
@@ -119,7 +140,7 @@ export const CalculatorView: React.FC = () => {
   const editRecordSemester = (id: string) => {
     requestedSemesterFocus.current = id;
     setSelectedId(id);
-    setCollapsedTerms(previous => ({ ...previous, [id]: false }));
+    updateTermCollapse(id, false);
     setIsAchievementsOpen(false);
   };
   const [successInfo, setSuccessInfo] = useState<{
@@ -160,7 +181,7 @@ export const CalculatorView: React.FC = () => {
       <div className="rd-calculator-heading"><h1>Hey, Bueño Student.<br />Here’s where you stand.</h1></div>
       <MascotReference scene="calculator" className="v2-calculator-sky" />
       <div className="v2-mode-switch" role="group" aria-label="What to compute">
-        {(['gwa', 'latin'] as const).map(value => <button type="button" key={value} aria-pressed={mode === value} onClick={() => { setMode(value); setAlertMessage(null); }}>{value === 'gwa' ? 'GWA' : 'Latin Honors'}</button>)}
+        {(['gwa', 'latin'] as const).map(value => <button type="button" key={value} aria-pressed={mode === value} onClick={() => selectMode(value)}>{value === 'gwa' ? 'GWA' : 'Latin Honors'}</button>)}
       </div>
       <ActionToolbar group="imports" onAddSemester={handleAddSemester} onOpenScanCor={() => setIsCorScanOpen(true)} onOpenScanPhoto={() => setIsPhotoScanOpen(true)} onOpenBulkPaste={() => setIsBulkPasteOpen(true)} onOpenAchievements={() => setIsAchievementsOpen(true)} />
       </div>
@@ -214,7 +235,7 @@ export const CalculatorView: React.FC = () => {
 
       {/* TOOLBAR */}
       <CalculatorRecords semesters={semesters} selectedId={activeId} mode={mode} onSelect={setSelectedId} onAdd={handleAddSemester} onCompute={handleComputeAll}
-        collapsedTerms={collapsedTerms} onToggleCollapse={id => setCollapsedTerms(previous => ({ ...previous, [id]: !previous[id] }))} />
+        collapsedTerms={collapsedTerms} onToggleCollapse={id => updateTermCollapse(id, !collapsedTerms[id])} />
 
 
       {/* SEMESTERS CONTAINER */}

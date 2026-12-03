@@ -38,6 +38,7 @@ const SCENES = {
   'results-dean': [resultsDeanLight, resultsDeanDark],
   'results-president': [resultsPresidentLight, resultsPresidentDark],
   'results-support': [resultsSupportLight, resultsSupportDark],
+  'results-latin-support': [resultsSupportLight, resultsSupportLight],
   'gabay-bu': [gabayBuLight, gabayBuDark],
 } as const;
 
