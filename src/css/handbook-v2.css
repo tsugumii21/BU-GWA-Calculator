@@ -7,7 +7,7 @@ html[data-theme="dark"] #tab-handbook.v2-handbook{--hb-canvas:#202124;--hb-surfa
 .hb-links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.hb-section-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.hb-section-index a{padding:8px 12px;font-size:12px;background:transparent}.hb-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.hb-definitions{margin:16px 0}.hb-definitions>div{padding:16px 0;border-bottom:1px solid var(--hb-rule)}.hb-definitions dt{font-weight:600}.hb-definitions dd{margin:4px 0 0;color:var(--hb-muted);font-size:14px}.hb-note{background:var(--hb-warm);padding:16px;border-radius:8px;font-size:13px;color:var(--hb-muted)}
 .v2-handbook details{border-top:1px solid var(--hb-rule);padding:4px 0}.v2-handbook summary{min-height:64px;padding:12px 32px 12px 0;cursor:pointer;position:relative;font-weight:600;list-style:none}.v2-handbook summary::-webkit-details-marker{display:none}.v2-handbook summary::after{content:'+';position:absolute;right:4px;top:16px;font-size:20px;color:var(--hb-accent-text)}.v2-handbook details[open]>summary::after{content:'−'}.v2-handbook summary span{display:block;font-size:12px;font-weight:400;color:var(--hb-muted)}.v2-handbook details>p{font-size:14px;color:var(--hb-muted);margin-top:0}
 .hb-table-scroll{overflow:auto;border:1px solid var(--hb-rule);border-radius:8px;margin:12px 0;scrollbar-width:thin}.v2-handbook table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.v2-handbook caption{text-align:left;padding:12px 16px;color:var(--hb-muted)}.v2-handbook th,.v2-handbook td{padding:12px 16px;border-top:1px solid var(--hb-rule);white-space:normal}.v2-handbook thead{background:var(--hb-canvas)}.v2-handbook tbody th{font-weight:500;font-variant-numeric:tabular-nums}.hb-review{background:var(--hb-warm)}.v2-handbook ul{padding-left:24px}.v2-handbook li{margin:12px 0}
-.hb-steps{list-style:none;padding:0;margin:24px 0}.hb-steps li{display:flex;gap:24px;padding:20px 0;border-top:1px solid var(--hb-rule)}.hb-steps li>span{font:700 20px Outfit,sans-serif;color:var(--hb-accent-text);padding-top:4px}.hb-steps h3{margin:0 0 8px}.hb-steps p{margin:0;color:var(--hb-muted)}.hb-about-intro{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:24px}.hb-about-intro .rd-duo{margin:0;width:100%}
+.hb-about-intro{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:24px}.hb-about-intro .rd-duo{margin:0;width:100%}
 @media(hover:hover){.v2-handbook button:hover,.v2-handbook .hb-links a:hover,.hb-section-index a:hover{background:var(--hb-warm)}.v2-handbook button[aria-pressed=true]:hover{background:var(--hb-accent)}.v2-handbook summary:hover{color:var(--hb-accent-text)}}
 @media(max-width:768px){#tab-handbook.v2-handbook{padding:24px 16px}.v2-handbook .hb-heading h1{font-size:30px}.hb-card,.hb-source{padding:20px}.hb-card h2,.hb-source h2{font-size:24px}.hb-columns,.hb-about-intro{grid-template-columns:minmax(0,1fr);gap:16px}.hb-about-intro .rd-duo{max-width:200px;justify-self:center}.hb-navigation{display:grid;grid-template-columns:minmax(0,1fr)}.hb-links a,.hb-links button{flex:1 1 auto}.hb-steps li{gap:16px}.hb-section-index a{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.v2-handbook *{transition:none!important;scroll-behavior:auto!important}}
@@ -27,7 +27,7 @@ html[data-theme="dark"] .handbook-scene{--hb-art-perch:#414348;--hb-art-line:#a6
 @media print{.handbook-scene{display:none}}
 
 @media screen and (min-width: 1100px) and (min-height: 651px) {
-    #tab-handbook.v2-handbook { padding: 29px; font-size: 14px; }
+    #tab-handbook.v2-handbook { padding: 29px; }
     .v2-handbook .hb-heading.hb-heading-with-scene {
         grid-template-columns: minmax(0, max-content) 202px;
         column-gap: 29px;
@@ -42,4 +42,87 @@ html[data-theme="dark"] .handbook-scene{--hb-art-perch:#414348;--hb-art-line:#a6
     .hb-card h2, .hb-source h2 { font-size: 25px; }
     .v2-handbook button, .v2-handbook .hb-links a { padding-inline: 18px; font-size: 13px; }
     .hb-links { margin-block: 18px; }
+}
+
+#tab-handbook.v2-handbook {
+    --hb-reading-width: 68ch;
+    --hb-body-size: 1rem;
+    --hb-detail-size: 0.875rem;
+    font: 400 var(--hb-body-size)/1.65 var(--font-body);
+}
+
+.v2-handbook .hb-heading-with-scene > p {
+    max-inline-size: 52ch;
+}
+
+.v2-handbook :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+}
+
+.v2-handbook :is(.hb-card, .hb-source) :is(p, ul, dl, ol) {
+    max-inline-size: var(--hb-reading-width);
+}
+
+.v2-handbook :is(.hb-card, .hb-source) > h2:first-child {
+    margin-block-start: 0;
+}
+
+.v2-handbook :is(.hb-small, .hb-note, .hb-citation, details > p, .hb-definitions dd) {
+    font-size: var(--hb-detail-size);
+    line-height: 1.6;
+}
+
+.v2-handbook .hb-citation {
+    color: var(--hb-muted);
+    border-inline-start: 2px solid var(--hb-rule);
+    padding-inline-start: var(--space-sm);
+}
+
+.v2-handbook details > summary > span {
+    margin-block-start: var(--space-xs);
+    font-size: var(--hb-detail-size);
+}
+
+.v2-handbook .hb-section-index a {
+    font-size: var(--hb-detail-size);
+    text-align: center;
+}
+
+.v2-handbook .hb-legacy-table :is(th, td) {
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+}
+
+.v2-handbook .hb-legacy-table caption {
+    font-weight: 600;
+    color: var(--hb-text);
+}
+
+.v2-handbook .hb-steps {
+    margin-block: var(--space-md);
+    padding-inline-start: var(--space-lg);
+    list-style: decimal outside;
+}
+
+.v2-handbook .hb-steps > li {
+    margin-block: 0;
+    padding-block: var(--space-md);
+    padding-inline-start: var(--space-sm);
+    border-block-start: 1px solid var(--hb-rule);
+}
+
+.v2-handbook .hb-steps > li::marker {
+    color: var(--hb-accent-text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.v2-handbook .hb-steps h3 { margin: 0 0 var(--space-xs); }
+.v2-handbook .hb-steps p { margin: 0; }
+.v2-handbook .hb-steps .hb-step-detail { margin-block-start: var(--space-xs); color: var(--hb-muted); }
+
+@media (max-width: 768px) {
+    .v2-handbook .hb-legacy-table :is(th, td) {
+        padding: var(--space-sm) var(--space-md);
+    }
 }
