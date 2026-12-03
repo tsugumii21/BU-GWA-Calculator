@@ -9,23 +9,35 @@ import { MascotReference } from '../illustrations/mascot-reference';
 
 type Report = ReturnType<typeof buildCalculationReport>;
 type ResultProps = { report: Report; mode: CalculationMode; scope: string; isCurrent: boolean; moment?: number };
-const RESULT_SCENES = {
-  president: 'results-president', dean: 'results-dean', latin: 'results-high-honors', none: 'results-support',
+const TERM_RESULT_SCENES = {
+  president: 'results-president', dean: 'results-dean', none: 'results-support',
+} as const;
+const LATIN_RESULT_SCENES = {
+  summa: 'results-latin-summa', magna: 'results-latin-magna', 'cum-laude': 'results-latin-cum-laude',
 } as const;
 export const UNOFFICIAL_NOTICE = 'Unofficial estimate for personal academic planning. Not an official Bicol University grade computation or confirmation of Latin honors. Final grades and eligibility are determined by the University Registrar.';
 export const LATIN_UNOFFICIAL_NOTICE = 'Unofficial estimate based on the grades entered. Final graduation honors are determined by the Bicol University Office of the University Registrar.';
+
+function selectLatinRangeScene(report: Report, isCurrent: boolean) {
+  if (!isCurrent || report.latinIssues.length > 0) return null;
+  const rank = report.bracketLevel;
+  if (rank === 'summa' || rank === 'magna' || rank === 'cum-laude') return LATIN_RESULT_SCENES[rank];
+  return null;
+}
 
 /** Shared numeric evidence with an outcome-specific, accessible result presentation. */
 export function CalculationResult({ report, mode, isCurrent }: ResultProps) {
   const honor = !isCurrent ? 'Awaiting recomputation' : mode === 'gwa' ? report.termHonor?.label ?? 'Pending'
     : report.bracket?.startsWith('Outside') ? 'Outside Latin honors range' : `Current range: ${report.bracket ?? 'Not available'}`;
-  const level = mode === 'gwa' ? report.termHonor?.level ?? 'none' : report.latin.stage === 'targets-met' && report.bracket && !report.bracket.startsWith('Outside') ? 'latin' : 'none';
+  const latinRangeScene = mode === 'latin' ? selectLatinRangeScene(report, isCurrent) : null;
+  const termLevel = report.termHonor?.level ?? 'none';
+  const level = mode === 'gwa' ? termLevel : latinRangeScene && report.latin.stage === 'targets-met' ? 'latin' : 'none';
   const Icon = level === 'president' ? Crown : level === 'dean' || level === 'latin' ? Award : ShieldCheck;
   const isPending = !isCurrent || (mode === 'gwa' ? ['Pending', 'Provisional'].includes(honor) : level === 'none');
   const tone = isPending ? 'pending' : level === 'none' ? report.standing.level : level;
-  const scene = mode === 'latin' && (!isCurrent || level === 'none')
-    ? 'results-latin-support'
-    : RESULT_SCENES[isCurrent ? level : 'none'];
+  const scene = mode === 'latin'
+    ? latinRangeScene ?? 'results-latin-support'
+    : TERM_RESULT_SCENES[isCurrent ? termLevel : 'none'];
   return <section className="v2-calculation-result" aria-label="Calculation result">
     <div className="result-hero">
       <div className="result-numbers">

@@ -112,5 +112,6 @@ export function buildCalculationReport(terms: Semester[], requirements?: DegreeR
     standing: scopeStanding(normalized, stats, pending, errors.length > 0),
     latinIssues,
     latin: evaluateLatinProgress({ terms: normalized, gradedUnits: stats.gradedUnits, issues: latinIssues, bracket: raw, requirements }),
+    bracketLevel: raw?.level ?? null,
     bracket: raw?.level === 'regular' ? 'Outside Latin honors GWA brackets' : raw?.label ?? null };
 }
