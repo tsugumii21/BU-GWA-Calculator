@@ -53,8 +53,11 @@ export const CalculatorView: React.FC = () => {
   const terms = selectCalculationTerms(semesters, mode, activeId);
   const report = buildCalculationReport(terms, mode === 'latin' ? degreeRequirements : undefined);
   const stats = report.stats;
-  const [computedSignature, setComputedSignature] = useState('');
-  const isCurrent = computedSignature === `${mode}:${report.signature}`;
+  const [latinComputedSignature, setLatinComputedSignature] = useState('');
+  const currentSignature = `${mode}:${report.signature}`;
+  const isCurrent = mode === 'gwa'
+    ? terms[0]?.computed === true && report.errors.length === 0 && stats.gradedUnits > 0
+    : latinComputedSignature === report.signature;
   const [isResultOpen, setIsResultOpen] = useState(false);
   const closeResult = useCallback(() => setIsResultOpen(false), []);
   const scope = mode === 'gwa' ? terms[0]?.title ?? 'Select a semester' : `${terms.length} semester${terms.length === 1 ? '' : 's'} in this record`;
@@ -62,7 +65,7 @@ export const CalculatorView: React.FC = () => {
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
   const [isComputing, setIsComputing] = useState(false);
   const [computationAnimation, setComputationAnimation] = useState<AnimationEntry | null>(null);
-  const [resultMoment, setResultMoment] = useState(-1);
+  const [resultMoment, setResultMoment] = useState<{ signature: string; index: number } | null>(null);
   const pendingComputation = useRef('');
 
   const preloadComputation = useCallback(() => {
@@ -95,7 +98,7 @@ export const CalculatorView: React.FC = () => {
       return;
     }
     setAlertMessage(null);
-    pendingComputation.current = `${mode}:${report.signature}`;
+    pendingComputation.current = currentSignature;
     setComputationAnimation(getRandomAnimation('compute'));
     setIsComputing(true);
   };
@@ -105,17 +108,19 @@ export const CalculatorView: React.FC = () => {
     const expectedSignature = pendingComputation.current;
     pendingComputation.current = '';
     setIsComputing(false);
-    if (expectedSignature !== `${mode}:${report.signature}`) {
+    if (expectedSignature !== currentSignature) {
       setAlertMessage('Your entries changed. Compute again for the updated record.');
       return;
     }
     if (mode === 'gwa') computeSemester(activeId);
-    else computeAllSemesters();
-    setComputedSignature(`${mode}:${report.signature}`);
+    else {
+      computeAllSemesters();
+      setLatinComputedSignature(report.signature);
+    }
     const pool: ResultMomentPool = mode === 'gwa'
       ? report.termHonor?.level === 'president' ? 'president' : report.termHonor?.level === 'dean' ? 'dean' : 'support'
       : report.latin.stage === 'targets-met' && report.bracket && !report.bracket.startsWith('Outside') ? 'latin' : 'support';
-    setResultMoment(previous => chooseResultMoment(pool, previous));
+    setResultMoment(previous => ({ signature: currentSignature, index: chooseResultMoment(pool, previous?.index ?? -1) }));
     setIsResultOpen(true);
   };
 
@@ -191,7 +196,7 @@ export const CalculatorView: React.FC = () => {
         <button type="button" id="btn-achievements" aria-haspopup="dialog" onClick={() => setIsAchievementsOpen(true)}>Record &amp; curriculum</button>
         <p>{scope} · one combined calculation</p>
       </div>}
-      <ScopedSummary report={report} mode={mode} scope={scope} isCurrent={isCurrent} isStale={computedSignature.startsWith(`${mode}:`) && !isCurrent} terms={terms} />
+      <ScopedSummary report={report} mode={mode} scope={scope} isCurrent={isCurrent} isStale={mode === 'latin' && !!latinComputedSignature && !isCurrent} terms={terms} />
       <p className="v2-unofficial">{mode === 'latin' ? LATIN_UNOFFICIAL_NOTICE : UNOFFICIAL_NOTICE}</p>
       {isCurrent && <button type="button" onClick={() => setIsResultOpen(true)}>View result details</button>}
       {/* ── PRINT ONLY OFFICIAL ACADEMIC TRANSCRIPT HEADER ── */}
@@ -240,7 +245,8 @@ export const CalculatorView: React.FC = () => {
 
       {/* SEMESTERS CONTAINER */}
       {isComputing && computationAnimation && <ComputationDialog scope={scope} animation={computationAnimation} onFinish={finishComputation} minimumDurationMs={COMPUTATION_VIEWING_DURATION_MS} />}
-      <CalculationDialog report={report} mode={mode} scope={scope} isCurrent={isCurrent} isOpen={isResultOpen} onClose={closeResult} moment={Math.max(0, resultMoment)} />
+      <CalculationDialog report={report} mode={mode} scope={scope} isCurrent={isCurrent} isOpen={isResultOpen} onClose={closeResult}
+        moment={resultMoment?.signature === currentSignature ? resultMoment.index : undefined} />
 
       {/* MODALS */}
       <BulkPasteModal
