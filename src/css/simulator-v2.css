@@ -73,11 +73,6 @@ html[data-theme="dark"] #tab-simulator.v2-simulator,html[data-theme="dark"] .pla
 #tab-simulator :is(.plan-quick-inputs,.plan-goal-inputs,.plan-course-editor) { display:grid;gap:var(--space-md);min-width:0; }
 #tab-simulator .plan-field { display:grid;gap:var(--space-sm);min-width:0;font-weight:600; }
 #tab-simulator :is(.plan-field small,.plan-hint,.plan-disclaimer) { color:var(--sim-muted);font-size:var(--plan-helper-size);font-weight:400;line-height:1.6; }
-#tab-simulator .plan-slider { display:grid;gap:var(--space-sm); }
-#tab-simulator .plan-slider>span,#tab-simulator .plan-slider small { display:flex;justify-content:space-between;gap:var(--space-sm); }
-#tab-simulator .plan-slider>span { font-weight:600; }
-#tab-simulator .plan-slider small { color:var(--sim-muted);font-size:var(--plan-helper-size); }
-#tab-simulator input[type="range"] { width:100%;min-height:var(--plan-touch);accent-color:var(--sim-accent);padding:0;background:transparent; }
 #tab-simulator .plan-presets { display:flex;flex-wrap:wrap;gap:var(--space-sm); }
 #tab-simulator .plan-presets button { font-size:var(--plan-helper-size);padding:var(--space-sm); }
 #tab-simulator .plan-presets button span { font-weight:700; }
@@ -226,11 +221,12 @@ body:has(#tab-simulator) .bueno-ai-floating-btn>span { position:absolute;width:1
 .plan-evidence-dialog .plan-record-totals { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);padding-bottom:var(--space-md);font-variant-numeric:tabular-nums; }
 .plan-evidence-dialog .plan-record-totals dt,.plan-evidence-dialog .plan-record-row dt { font-size:var(--plan-helper-size);color:var(--sim-muted); }
 .plan-evidence-dialog .plan-record-totals dd { margin:0;font:700 var(--plan-section-size)/1.5 var(--font-display); }
-.plan-evidence-dialog .plan-record-terms { margin-top:var(--space-lg); }
-.plan-evidence-dialog .plan-term-toggle { width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:var(--space-sm);padding:var(--space-md);border-radius:0;border-width:0 0 1px; }
+.plan-evidence-dialog .plan-record-terms { display:grid;gap:var(--space-sm);margin-top:var(--space-lg); }
+.plan-evidence-dialog .plan-record-terms>section { min-width:0; }
+.plan-evidence-dialog .plan-term-toggle { width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:var(--space-md);padding:var(--space-md); }
 .plan-evidence-dialog .plan-term-toggle>span { min-width:0;overflow-wrap:anywhere; }
-.plan-evidence-dialog .plan-term-toggle small { flex-shrink:0;font-size:var(--plan-helper-size);font-weight:400; }
-.plan-evidence-dialog .plan-record-rows { padding:0 var(--space-md);background:var(--sim-canvas); }
+.plan-evidence-dialog .plan-term-toggle small { flex-shrink:0;max-width:100%;font-size:var(--plan-helper-size);font-weight:400; }
+.plan-evidence-dialog .plan-record-rows { margin-top:var(--space-xs);padding:0 var(--space-md);background:var(--sim-canvas);border-radius:var(--plan-control-radius); }
 .plan-evidence-dialog .plan-record-row { padding:var(--space-md) 0;border-bottom:1px solid var(--plan-line);overflow-wrap:anywhere; }
 .plan-evidence-dialog .plan-record-row strong { font-size:var(--plan-body-size); }
 .plan-evidence-dialog .plan-record-row dl { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);font-variant-numeric:tabular-nums; }

@@ -60,18 +60,13 @@ function QuickInputs({ draft, onChange, invalidFields }: Pick<InputProps, 'draft
         value={draft.units} onChange={event => onChange({ units: event.target.value })} aria-invalid={invalidFields.includes('units')} aria-describedby={invalidFields.includes('units') ? 'plan-input-errors plan-units-note' : 'plan-units-note'} />
       <small id="plan-units-note">Include only coursework that will receive numeric grades. Fractional units are supported.</small>
     </label>
-    {draft.question.kind === 'forecast' && <>
+    {draft.question.kind === 'forecast' &&
       <label className="plan-field" htmlFor="plan-average"><span>Expected average in those units</span>
         <input id="plan-average" type="number" inputMode="decimal" min="1" max="5" step="0.0001" placeholder="Enter an average, e.g. 1.50"
           value={draft.average} onChange={event => onChange({ average: event.target.value })} aria-invalid={invalidFields.includes('average')} aria-describedby={invalidFields.includes('average') ? 'plan-input-errors plan-average-note' : 'plan-average-note'} />
         <small id="plan-average-note">Your assumption, not a prediction. Averages may fall between individual BU course grades.</small>
       </label>
-      <label className="plan-slider" htmlFor="plan-average-slider"><span>Adjust expected average <output>{draft.average && Number.isFinite(Number(draft.average)) ? Number(draft.average).toFixed(2) : '—'}</output></span>
-        <input id="plan-average-slider" type="range" min="1" max="5" step="0.05" value={draft.average || '1'}
-          onChange={event => onChange({ average: Number(event.target.value).toFixed(2) })} />
-        <small>1.00 best <span>3.00 passing</span> 5.00 failing</small>
-      </label>
-    </>}
+    }
   </div>;
 }
 

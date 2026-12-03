@@ -1,7 +1,7 @@
 import calculatorLight from '../../assets/mascot-references/calculator-review-light.png';
-import calculatorDark from '../../assets/mascot-references/calculator-study-night-approved.png';
+import calculatorDark from '../../assets/mascot-references/calculator-study-night-black-limbs.png';
 import footerLight from '../../assets/mascot-references/footer-books-light-approved.png';
-import footerDark from '../../assets/mascot-references/footer-books-dark-approved.png';
+import footerDark from '../../assets/mascot-references/footer-books-dark-black-limbs.png';
 import simulatorLight from '../../assets/mascot-references/simulator-light.svg';
 import simulatorDark from '../../assets/mascot-references/simulator-dark.svg';
 import scholarshipLight from '../../assets/mascot-references/scholarship-light.svg';
@@ -14,8 +14,9 @@ import handbookOverviewLight from '../../assets/mascot-references/handbook-overv
 import handbookOverviewDark from '../../assets/mascot-references/handbook-overview-dark-ivory.webp';
 import handbookAboutLight from '../../assets/mascot-references/handbook-about.svg';
 import handbookAboutDark from '../../assets/mascot-references/handbook-about-dark-ivory.webp';
-import resultsHighHonorsLight from '../../assets/mascot-references/results-high-honors.svg';
-import resultsHighHonorsDark from '../../assets/mascot-references/results-high-honors-dark.svg';
+import resultsLatinSumma from '../../assets/mascot-references/results-latin-summa.svg';
+import resultsLatinMagna from '../../assets/mascot-references/results-latin-magna-sash-medal.png';
+import resultsLatinCumLaude from '../../assets/mascot-references/results-latin-cum-laude.svg';
 import resultsDeanLight from '../../assets/mascot-references/results-dean-light-approved.png';
 import resultsDeanDark from '../../assets/mascot-references/results-dean-dark-approved.png';
 import resultsPresidentLight from '../../assets/mascot-references/results-president-light-approved.png';
@@ -34,10 +35,13 @@ const SCENES = {
   'handbook-guide': [handbookGuideLight, handbookGuideDark],
   'handbook-overview': [handbookOverviewLight, handbookOverviewDark],
   'handbook-about': [handbookAboutLight, handbookAboutDark],
-  'results-high-honors': [resultsHighHonorsLight, resultsHighHonorsDark],
+  'results-latin-summa': [resultsLatinSumma, resultsLatinSumma],
+  'results-latin-magna': [resultsLatinMagna, resultsLatinMagna],
+  'results-latin-cum-laude': [resultsLatinCumLaude, resultsLatinCumLaude],
   'results-dean': [resultsDeanLight, resultsDeanDark],
   'results-president': [resultsPresidentLight, resultsPresidentDark],
   'results-support': [resultsSupportLight, resultsSupportDark],
+  'results-latin-support': [resultsSupportLight, resultsSupportLight],
   'gabay-bu': [gabayBuLight, gabayBuDark],
 } as const;
 

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latin Honors artwork review</title>
+  <style>
+    .art-review { max-width: 1100px; margin: auto; padding: clamp(16px, 4vw, 32px); }
+    .art-review h1 { margin: 0 0 8px; }
+    .art-review section { margin: 24px 0; }
+    .art-review .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+    .art-review figure { margin: 0; padding: 16px; border-radius: 16px; border: 1px solid #85857e; }
+    .art-review figure img { display: block; width: 100%; height: auto; margin: 8px 0; }
+    .art-review .preview-light { background: #fff; color: #202124; }
+    .art-review .preview-dark { background: #2b2c2e; color: #f7f5ef; }
+    .art-review button { min-height: 48px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; }
+    .art-review .fallbacks { display: flex; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div id="review-root"></div>
+  <script type="module">
+    import { injectIntoGlobalHook } from '/@react-refresh';
+    injectIntoGlobalHook(window);
+    window.$RefreshReg$ = () => {};
+    window.$RefreshSig$ = () => type => type;
+  </script>
+  <script type="module" src="./review.tsx"></script>
+</body>
+</html>

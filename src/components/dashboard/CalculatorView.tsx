@@ -27,13 +27,37 @@ export const CalculatorView: React.FC = () => {
   const degreeRequirements = useAppStore(s => s.degreeRequirements);
   const [mode, setMode] = useState<CalculationMode>('gwa');
   const [selectedId, setSelectedId] = useState('');
-  const [collapsedTerms, setCollapsedTerms] = useState<Record<string, boolean>>({});
+  const [collapsedByMode, setCollapsedByMode] = useState<Record<CalculationMode, Record<string, boolean>>>({
+    gwa: {},
+    latin: {},
+  });
+  const collapsedTerms = collapsedByMode[mode];
+  const selectMode = (nextMode: CalculationMode) => {
+    if (nextMode === mode) return;
+    if (nextMode === 'latin') {
+      setCollapsedByMode(previous => ({
+        ...previous,
+        latin: Object.fromEntries(semesters.map(term => [term.id, true])),
+      }));
+    }
+    setMode(nextMode);
+    setAlertMessage(null);
+  };
+  const updateTermCollapse = (id: string, isCollapsed: boolean) => {
+    setCollapsedByMode(previous => ({
+      ...previous,
+      [mode]: { ...previous[mode], [id]: isCollapsed },
+    }));
+  };
   const activeId = semesters.some(term => term.id === selectedId) ? selectedId : semesters[0]?.id ?? '';
   const terms = selectCalculationTerms(semesters, mode, activeId);
   const report = buildCalculationReport(terms, mode === 'latin' ? degreeRequirements : undefined);
   const stats = report.stats;
-  const [computedSignature, setComputedSignature] = useState('');
-  const isCurrent = computedSignature === `${mode}:${report.signature}`;
+  const [latinComputedSignature, setLatinComputedSignature] = useState('');
+  const currentSignature = `${mode}:${report.signature}`;
+  const isCurrent = mode === 'gwa'
+    ? terms[0]?.computed === true && report.errors.length === 0 && stats.gradedUnits > 0
+    : latinComputedSignature === report.signature;
   const [isResultOpen, setIsResultOpen] = useState(false);
   const closeResult = useCallback(() => setIsResultOpen(false), []);
   const scope = mode === 'gwa' ? terms[0]?.title ?? 'Select a semester' : `${terms.length} semester${terms.length === 1 ? '' : 's'} in this record`;
@@ -41,7 +65,7 @@ export const CalculatorView: React.FC = () => {
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
   const [isComputing, setIsComputing] = useState(false);
   const [computationAnimation, setComputationAnimation] = useState<AnimationEntry | null>(null);
-  const [resultMoment, setResultMoment] = useState(-1);
+  const [resultMoment, setResultMoment] = useState<{ signature: string; index: number } | null>(null);
   const pendingComputation = useRef('');
 
   const preloadComputation = useCallback(() => {
@@ -74,7 +98,7 @@ export const CalculatorView: React.FC = () => {
       return;
     }
     setAlertMessage(null);
-    pendingComputation.current = `${mode}:${report.signature}`;
+    pendingComputation.current = currentSignature;
     setComputationAnimation(getRandomAnimation('compute'));
     setIsComputing(true);
   };
@@ -84,17 +108,19 @@ export const CalculatorView: React.FC = () => {
     const expectedSignature = pendingComputation.current;
     pendingComputation.current = '';
     setIsComputing(false);
-    if (expectedSignature !== `${mode}:${report.signature}`) {
+    if (expectedSignature !== currentSignature) {
       setAlertMessage('Your entries changed. Compute again for the updated record.');
       return;
     }
     if (mode === 'gwa') computeSemester(activeId);
-    else computeAllSemesters();
-    setComputedSignature(`${mode}:${report.signature}`);
+    else {
+      computeAllSemesters();
+      setLatinComputedSignature(report.signature);
+    }
     const pool: ResultMomentPool = mode === 'gwa'
       ? report.termHonor?.level === 'president' ? 'president' : report.termHonor?.level === 'dean' ? 'dean' : 'support'
       : report.latin.stage === 'targets-met' && report.bracket && !report.bracket.startsWith('Outside') ? 'latin' : 'support';
-    setResultMoment(previous => chooseResultMoment(pool, previous));
+    setResultMoment(previous => ({ signature: currentSignature, index: chooseResultMoment(pool, previous?.index ?? -1) }));
     setIsResultOpen(true);
   };
 
@@ -119,7 +145,7 @@ export const CalculatorView: React.FC = () => {
   const editRecordSemester = (id: string) => {
     requestedSemesterFocus.current = id;
     setSelectedId(id);
-    setCollapsedTerms(previous => ({ ...previous, [id]: false }));
+    updateTermCollapse(id, false);
     setIsAchievementsOpen(false);
   };
   const [successInfo, setSuccessInfo] = useState<{
@@ -160,7 +186,7 @@ export const CalculatorView: React.FC = () => {
       <div className="rd-calculator-heading"><h1>Hey, Bueño Student.<br />Here’s where you stand.</h1></div>
       <MascotReference scene="calculator" className="v2-calculator-sky" />
       <div className="v2-mode-switch" role="group" aria-label="What to compute">
-        {(['gwa', 'latin'] as const).map(value => <button type="button" key={value} aria-pressed={mode === value} onClick={() => { setMode(value); setAlertMessage(null); }}>{value === 'gwa' ? 'GWA' : 'Latin Honors'}</button>)}
+        {(['gwa', 'latin'] as const).map(value => <button type="button" key={value} aria-pressed={mode === value} onClick={() => selectMode(value)}>{value === 'gwa' ? 'GWA' : 'Latin Honors'}</button>)}
       </div>
       <ActionToolbar group="imports" onAddSemester={handleAddSemester} onOpenScanCor={() => setIsCorScanOpen(true)} onOpenScanPhoto={() => setIsPhotoScanOpen(true)} onOpenBulkPaste={() => setIsBulkPasteOpen(true)} onOpenAchievements={() => setIsAchievementsOpen(true)} />
       </div>
@@ -170,7 +196,7 @@ export const CalculatorView: React.FC = () => {
         <button type="button" id="btn-achievements" aria-haspopup="dialog" onClick={() => setIsAchievementsOpen(true)}>Record &amp; curriculum</button>
         <p>{scope} · one combined calculation</p>
       </div>}
-      <ScopedSummary report={report} mode={mode} scope={scope} isCurrent={isCurrent} isStale={computedSignature.startsWith(`${mode}:`) && !isCurrent} terms={terms} />
+      <ScopedSummary report={report} mode={mode} scope={scope} isCurrent={isCurrent} isStale={mode === 'latin' && !!latinComputedSignature && !isCurrent} terms={terms} />
       <p className="v2-unofficial">{mode === 'latin' ? LATIN_UNOFFICIAL_NOTICE : UNOFFICIAL_NOTICE}</p>
       {isCurrent && <button type="button" onClick={() => setIsResultOpen(true)}>View result details</button>}
       {/* ── PRINT ONLY OFFICIAL ACADEMIC TRANSCRIPT HEADER ── */}
@@ -214,12 +240,13 @@ export const CalculatorView: React.FC = () => {
 
       {/* TOOLBAR */}
       <CalculatorRecords semesters={semesters} selectedId={activeId} mode={mode} onSelect={setSelectedId} onAdd={handleAddSemester} onCompute={handleComputeAll}
-        collapsedTerms={collapsedTerms} onToggleCollapse={id => setCollapsedTerms(previous => ({ ...previous, [id]: !previous[id] }))} />
+        collapsedTerms={collapsedTerms} onToggleCollapse={id => updateTermCollapse(id, !collapsedTerms[id])} />
 
 
       {/* SEMESTERS CONTAINER */}
       {isComputing && computationAnimation && <ComputationDialog scope={scope} animation={computationAnimation} onFinish={finishComputation} minimumDurationMs={COMPUTATION_VIEWING_DURATION_MS} />}
-      <CalculationDialog report={report} mode={mode} scope={scope} isCurrent={isCurrent} isOpen={isResultOpen} onClose={closeResult} moment={Math.max(0, resultMoment)} />
+      <CalculationDialog report={report} mode={mode} scope={scope} isCurrent={isCurrent} isOpen={isResultOpen} onClose={closeResult}
+        moment={resultMoment?.signature === currentSignature ? resultMoment.index : undefined} />
 
       {/* MODALS */}
       <BulkPasteModal
