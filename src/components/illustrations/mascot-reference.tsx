@@ -2,8 +2,8 @@ import calculatorLight from '../../assets/mascot-references/calculator-review-li
 import calculatorDark from '../../assets/mascot-references/calculator-study-night-black-limbs.png';
 import footerLight from '../../assets/mascot-references/footer-books-light-approved.png';
 import footerDark from '../../assets/mascot-references/footer-books-dark-black-limbs.png';
-import simulatorLight from '../../assets/mascot-references/simulator-light.svg';
-import simulatorDark from '../../assets/mascot-references/simulator-dark.svg';
+import simulatorLight from '../../assets/mascot-references/simulator-grade-planning-light.png';
+import simulatorDark from '../../assets/mascot-references/simulator-grade-planning.png';
 import scholarshipLight from '../../assets/mascot-references/scholarship-light.svg';
 import scholarshipDark from '../../assets/mascot-references/scholarship-dark.svg';
 import handbookPoliciesLight from '../../assets/mascot-references/handbook-policies.svg';
