@@ -16,8 +16,8 @@ export function CalculatorRecords({ semesters, selectedId, mode, onSelect, onAdd
       {semesters.map(term => <button key={term.id} type="button" aria-pressed={selectedId === term.id} onClick={() => onSelect(term.id)}>{term.title}</button>)}
     </div>}
     {semesters.length === 0 && <div className="empty-state"><i className="fa-regular fa-file-lines" aria-hidden="true" /><h3>Your next step starts here.</h3><p>Add a semester, scan your grades, or paste your courses above.</p></div>}
-    {semesters.map((term, index) => (mode === 'latin' || term.id === selectedId) && <SemesterCard
-      key={term.id} semester={term} index={index} showModifiers
+    {semesters.map(term => (mode === 'latin' || term.id === selectedId) && <SemesterCard
+      key={term.id} semester={term} showModifiers
       collapsed={!!collapsedTerms[term.id]} onToggleCollapse={() => onToggleCollapse(term.id)}
       hideCompute={mode === 'latin'} computeLabel="Compute GWA" showRecognition={mode === 'gwa'} onCompute={onCompute} />)}
   </section>;

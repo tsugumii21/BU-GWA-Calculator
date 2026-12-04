@@ -20,6 +20,7 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
   const [localGrade, setLocalGrade] = React.useState(
     subject.grade !== undefined && subject.grade !== null ? String(subject.grade) : '',
   );
+  const [unitsDraft, setUnitsDraft] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     setLocalCode(subject.code || '');
@@ -42,6 +43,14 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
     if (localGrade !== subject.grade) {
       onUpdate('grade', localGrade);
     }
+  };
+
+  const updateUnits = ({ currentTarget }: React.ChangeEvent<HTMLInputElement>) => {
+    setUnitsDraft(currentTarget.value);
+    if (currentTarget.validity.badInput) return;
+
+    const units = Math.max(0, currentTarget.valueAsNumber || 0);
+    if (units !== subject.units) onUpdate('units', units);
   };
 
   return (
@@ -121,14 +130,15 @@ export const SubjectRow: React.FC<SubjectRowProps> = ({
         <input
           type="number"
           className="form-control-sm"
-          value={subject.units !== undefined && subject.units !== null ? subject.units : ''}
+          value={unitsDraft ?? subject.units ?? ''}
           min="0"
           max="12"
           step="0.5"
           inputMode="decimal"
           enterKeyHint="next"
           placeholder="e.g. 3"
-          onChange={(e) => onUpdate('units', Math.max(0, parseFloat(e.target.value) || 0))}
+          onChange={updateUnits}
+          onBlur={() => setUnitsDraft(null)}
           aria-label={`Credit Units for ${rowIdentifier}`}
         />
       </td>

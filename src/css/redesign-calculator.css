@@ -1,5 +1,22 @@
 /* Phase 3: calculator-only recipes; other feature pages keep their own styles. */
 .rd-calculator-main{flex:1;width:100%;min-width:0}
+.rd-calculator .subject-table input[type='number'] {
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-calculator .subject-table input[type='number']::-webkit-inner-spin-button,
+.rd-calculator .subject-table input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.rd-calculator .subject-table :is(.grade-input-wrapper input, input[type='number']):focus {
+  outline: 2px solid var(--rd-text) !important;
+  outline-offset: 2px !important;
+  box-shadow: none;
+}
+
 .rd-calculator{--card-bg:var(--rd-surface);--card-header-bg:var(--rd-canvas);--input-bg:var(--rd-surface);--text-primary:var(--rd-text);--text-secondary:var(--rd-muted);--text-muted:var(--rd-muted);--border-color:var(--rd-border);--bu-blue:var(--rd-link);--rd-section-title:clamp(32px,3vw,48px)}
 .rd-calculator .rd-intro h2{font-size:clamp(40px,4vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0 0 24px}
 .rd-calculator .rd-intro{justify-content:flex-start}
@@ -43,7 +60,6 @@
 .rd-calculator-result p{font-size:12px;margin:8px 0 0;color:var(--rd-muted)}
 .rd-calculator-result .rd-result-note{margin-left:auto;font:600 20px/1.3 Outfit,sans-serif;max-width:8ch;color:var(--rd-text)}
 .rd-record-details{margin-bottom:32px}
-.rd-calculator .sem-order-controls{display:flex;gap:8px}
 @media(min-width:769px){
   .rd-calculator.rd-split{grid-template-columns:35% 65%}
   .rd-calculator .rd-intro{padding:48px 32px}
