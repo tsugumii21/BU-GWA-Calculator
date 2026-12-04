@@ -90,6 +90,9 @@ html[data-theme="dark"] #tab-simulator.v2-simulator,html[data-theme="dark"] .pla
 #tab-simulator .plan-result-value.plan-result-word { font-size:32px;letter-spacing:-.025em; }
 #tab-simulator .plan-result-empty { padding-block:var(--space-md); }
 #tab-simulator .plan-result-empty strong { display:block;font:700 26px/1.25 var(--font-display);margin-bottom:var(--space-sm); }
+#tab-simulator .plan-result > .plan-live:has(+ .plan-primary) .plan-result-empty { padding-block:0; }
+#tab-simulator .plan-result:not(.plan-result-compact) > .plan-live:has(+ .plan-primary) { padding-block:var(--space-md); }
+#tab-simulator .plan-result:not(.plan-result-compact) > .plan-primary + .plan-disclaimer { margin-block-start:var(--space-md); }
 #tab-simulator .plan-result-facts { display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--space-md);padding-block:var(--space-md);border-block:1px solid var(--plan-line); }
 #tab-simulator .plan-result-facts dt { color:var(--sim-muted);font-size:var(--plan-helper-size); }
 #tab-simulator .plan-result-facts dd { margin:var(--space-xs) 0 0;font:700 22px/1.25 var(--font-display); }
@@ -131,6 +134,15 @@ html[data-theme="dark"] #tab-simulator.v2-simulator,html[data-theme="dark"] .pla
 .plan-help-topics button { flex:1;font-size:var(--plan-helper-size); }
 .plan-help-formula { padding:var(--space-md);background:var(--sim-canvas);border-left:3px solid var(--sim-accent);font-variant-numeric:tabular-nums; }
 .plan-help-notice { color:var(--sim-muted);border-top:1px solid var(--plan-line);padding-top:var(--space-md); }
+.plan-topic-body > section { display:grid;gap:var(--space-sm); }
+.plan-topic-body > section + section,
+.plan-topic-body > .plan-help-notice { margin-block-start:var(--space-md); }
+.plan-topic-body > section + section { border-top:1px solid var(--plan-line);padding-block-start:var(--space-md); }
+.plan-topic-body section :is(h3,p,dl,ul,dd) { margin:0; }
+.plan-topic-body dl { display:grid;gap:var(--space-sm); }
+.plan-topic-body dt { font-weight:700; }
+.plan-topic-body ul { padding-inline-start:var(--space-lg);list-style:disc; }
+.plan-topic-body .plan-help-formula { overflow-wrap:anywhere; }
 @media screen and (min-width:769px) {
   #tab-simulator.v2-simulator { padding:var(--space-lg) var(--workspace-gutter); }
   #tab-simulator .plan-workspace { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }

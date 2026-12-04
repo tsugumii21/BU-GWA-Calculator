@@ -11,7 +11,6 @@ import { ConfirmModal } from '../modals/ConfirmModal';
 
 interface SemesterCardProps {
   semester: Semester;
-  index: number;
   collapsed?: boolean;
   onToggleCollapse?: () => void;
   showModifiers?: boolean;
@@ -23,7 +22,6 @@ interface SemesterCardProps {
 
 export const SemesterCard: React.FC<SemesterCardProps> = ({
   semester,
-  index,
   collapsed,
   onToggleCollapse,
   showModifiers = true,
@@ -39,8 +37,6 @@ export const SemesterCard: React.FC<SemesterCardProps> = ({
     updateSubject,
     removeSubject,
     computeSemester,
-    moveSemester,
-    semesters,
   } = useSemesterStore();
 
   const [localCollapsed, setLocalCollapsed] = useState<boolean>(false);
@@ -131,11 +127,6 @@ export const SemesterCard: React.FC<SemesterCardProps> = ({
           </div>
 
           <div className="sem-header-right">
-            {semesters.length > 1 && <div className="sem-order-controls">
-              <button type="button" className="btn" disabled={index === 0} aria-label={`Move ${semester.title} up`} onClick={() => moveSemester(semester.id, 'up')}><i className="fa-solid fa-arrow-up" aria-hidden="true" /></button>
-              <button type="button" className="btn" disabled={index === semesters.length - 1} aria-label={`Move ${semester.title} down`} onClick={() => moveSemester(semester.id, 'down')}><i className="fa-solid fa-arrow-down" aria-hidden="true" /></button>
-            </div>}
-
             <button
               type="button"
               className="btn btn-secondary btn-sm sem-toggle-btn"

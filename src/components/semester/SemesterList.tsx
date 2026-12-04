@@ -131,7 +131,6 @@ export const SemesterList: React.FC<SemesterListProps> = ({
         <SemesterCard
           key={sem.id}
           semester={sem}
-          index={idx}
           collapsed={isSemCollapsed(sem, idx)}
           onToggleCollapse={() => toggleSemester(sem.id)}
         />

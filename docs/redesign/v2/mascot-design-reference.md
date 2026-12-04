@@ -107,14 +107,9 @@ The mascots are an inseparable collegiate companion duo representing academic ca
 ---
 
 ### Page 2: Simulator Page (`SimulatorView.tsx`)
-- **Current Issues**: **Severe anatomical bug**: Day mode only shows Blue; Night mode only shows Coral. They are separated! Trajectory lines look like disconnected floating wires.
-- **Role & Emotion**: "What-If" planning, academic goal-setting, future semester projections, targeting Latin Honors / Dean's List.
-- **Light Mode Concept (Day)**:
-  - *Pose*: "Charting the Horizon" — Both companions standing atop stepping-stone milestone plinths. Coral holds a handheld brass telescope aimed upward at a bright star milestone; Blue holds a clean roadmap blueprint displaying an upward GWA progression curve.
-  - *Atmosphere*: Open sky, gentle forward motion, clear visual milestones.
-- **Dark Mode Concept (Night)**:
-  - *Pose*: "Observatory of Possibilities" — Companions side-by-side on an observatory bench. Coral cradles a glowing celestial orb (representing target 1.25 Summa pace); Blue adjusts an elegant brass slider on a star-chart table.
-  - *Atmosphere*: Constellation dots connecting academic milestones, serene night ambition.
+- **Light mode**: Blue holds a calculator and Coral displays a semester checklist under a pale blue arch and yellow sun. [Daytime PNG](../../../src/assets/mascot-references/simulator-grade-planning-light.png)
+- **Dark mode**: Blue taps a calculator while Coral marks an open semester planner at a low table. The warm cream arch keeps their limbs visible against graphite. [Study-table PNG](../../../src/assets/mascot-references/simulator-grade-planning.png)
+- **Shared style**: Use the approved Calculator art's rounded proportions, simple smiles, soft shading and black arms, round hands, legs and feet. Both PNGs have a transparent 960 × 600 canvas. Keep the calculator and planner readable at the existing 96 px mobile width.
 
 ---
 

@@ -11,26 +11,53 @@ const topics: { value: SimulatorTopic; label: string }[] = [
 
 function HelpContent({ topic }: { topic: SimulatorTopic }) {
   if (topic === 'allocator') return <>
-    <h3>One course plan, one explained result</h3>
-    <p>Type future course units and expected grades. Names are optional. Use the BU course-grade scale: 1.00–3.00 in 0.10 steps, or 4.00 and 5.00.</p>
-    <ol><li><strong>Explore expected grades:</strong> assign a grade to every positive-unit course.</li>
-      <li><strong>Find grades for a goal:</strong> assign any grades you want to assume, and leave the rest blank. The result shows the average needed across those unassigned units.</li>
-      <li><strong>Import ungraded courses:</strong> bring in blank-grade rows from one saved semester. Its numeric grades are already in your record and are never added twice.</li></ol>
-    <p>An average such as 1.45 can come from a mix of course grades; it is not an individual course mark. The solver never fills every course with that average.</p>
-    <p>INC, DRP, repeated-course replacement and transfer-credit decisions are not inferred. Resolve these in your record with your college’s guidance.</p>
+    <section>
+      <h3>Build your course plan</h3>
+      <p>Enter units and expected grades. Course names are optional. Use 1.00–3.00 in 0.10 steps, or 4.00 and 5.00.</p>
+      <ul>
+        <li><strong>Explore expected grades.</strong> Enter a grade for every course with credit units.</li>
+        <li><strong>Plan toward a goal.</strong> Leave unknown grades blank. The solver shows the average needed across those units.</li>
+        <li><strong>Import ungraded courses.</strong> Bring in blank-grade rows from one saved semester. Grades you already recorded count once.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Read the required average</h3>
+      <p>An average such as 1.45 can come from a mix of valid course grades. Choose your own grade for each course.</p>
+      <p>Ask your college how INC, DRP, repeats, and transfer credits apply to your record.</p>
+    </section>
   </>;
   if (topic === 'trend') return <>
-    <h3>History shows your saved grades</h3><p><strong>Semester GWA</strong> uses numeric grades within each recorded semester. <strong>Cumulative GWA</strong> combines the recorded numeric grades up to that point.</p>
-    <p>The full 1.00–5.00 scale is shown; lower values are better. Use the table beneath the chart for exact averages and graded units.</p>
-    <p>This is a historical view, not a prediction. Hypothetical future grades never appear here. A historical GWA alone does not confirm PL/DL, Latin honors or academic standing.</p>
+    <section>
+      <h3>Semester and cumulative GWA</h3>
+      <dl>
+        <div><dt>Semester GWA</dt><dd>Numeric grades from that semester only.</dd></div>
+        <div><dt>Cumulative GWA</dt><dd>Weighted points divided by graded units across all saved semesters up to that row.</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Read the chart and table</h3>
+      <p>History shows saved grades only. The chart uses the full 1.00–5.00 scale, with lower numbers indicating better grades.</p>
+      <p>Use the table for exact averages and graded units. Academic standing and honors have additional requirements.</p>
+    </section>
   </>;
   return <>
-    <h3>What could your next grades change?</h3><p>Start with <strong>Next semester</strong>, or choose <strong>Remaining degree</strong> to cover all additional graded coursework you enter. No program length or future load is assumed.</p>
-    <p><strong>What if I earn these grades?</strong> combines your recorded weighted points with your expected future points. <strong>What grades do I need?</strong> works backward from your chosen numerical goal.</p>
-    <div className="plan-help-formula">Projected cumulative GWA = (recorded points + future points) ÷ (recorded graded units + future graded units)</div>
-    <p><strong>Overall GWA</strong> includes your saved academic record. A <strong>Semester average</strong> goal covers only the semester you are planning; imported unfinished semesters include their already recorded grades once.</p>
-    <p>In BU’s scale, 1.00 is best and 3.00 is passing. Averages above 3.00 may include conditional or failing marks. An unreachable goal needs better assumptions, a different target or more planned units.</p>
-    <p>Curriculum credits and graded units may differ. Enter remaining graded units yourself rather than subtracting the current count from your curriculum total.</p>
+    <section>
+      <h3>Choose how far ahead to plan</h3>
+      <p><strong>Next semester</strong> covers one term. <strong>Remaining degree</strong> covers all additional graded coursework you enter. Use your own remaining graded units, since curriculum credits and graded units can differ.</p>
+    </section>
+    <section>
+      <h3>Choose an estimate or a goal</h3>
+      <dl>
+        <div><dt>What if I earn these grades?</dt><dd>Combine saved grades with your expected future grades.</dd></div>
+        <div><dt>What grades do I need?</dt><dd>Work backward from your target. Choose overall GWA to include your saved record or a semester average for the term you are planning. Grades already recorded in an imported semester count once.</dd></div>
+      </dl>
+      <p className="plan-help-formula"><strong>Projected cumulative GWA</strong><br />(saved points + future points) ÷ (saved graded units + future graded units)</p>
+    </section>
+    <section>
+      <h3>Read your estimate</h3>
+      <p>On BU’s scale, 1.00 is best and 3.00 is passing. Averages above 3.00 can include conditional or failing grades.</p>
+      <p>If a goal is unreachable, try different grade assumptions, a different target, or more planned units.</p>
+    </section>
   </>;
 }
 
@@ -43,7 +70,7 @@ export function SimulatorInfoModal({ isOpen, onClose, initialTopic = 'what-if' }
     <div className="modal-content v2-info-dialog plan-help-dialog" role="dialog" aria-modal="true" aria-labelledby="sim-info-modal-title" ref={dialogRef} onClick={event => event.stopPropagation()}>
       <div className="modal-header"><div><h2 id="sim-info-modal-title">How grade planning works</h2><p>Understand the inputs, scope and result.</p></div><button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close planner help"><X size={22} /></button></div>
       <div className="plan-help-topics" role="group" aria-label="Planner help topics">{topics.map(item => <button type="button" key={item.value} aria-pressed={topic === item.value} onClick={() => setTopic(item.value)}>{item.label}</button>)}</div>
-      <div className="modal-body"><HelpContent topic={topic} /><p className="plan-help-notice">Planning estimates only. GWA cutoff references do not confirm awards. Bicol University’s Office of the University Registrar determines final grades and eligibility.</p></div>
+      <div className="modal-body plan-topic-body"><HelpContent topic={topic} /><p className="plan-help-notice">These are planning estimates. Bicol University’s Office of the University Registrar determines final grades and award eligibility.</p></div>
       <div className="modal-footer"><button type="button" className="plan-primary" onClick={onClose}>Back to my plan</button></div>
     </div>
   </div>;
